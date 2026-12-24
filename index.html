@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HARI MISTRI (हरि मिस्त्री) | Home Appliance &amp; Repair — Ranchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0D2447;
+      --navy-dark: #07162E;
+      --navy-light: #163A6B;
+      --orange: #F97316;
+      --orange-dark: #EA580C;
+      --orange-soft: #FFF7ED;
+      --orange-border: #FED7AA;
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --blue-soft: #E0ECFF;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(13, 36, 71, 0.06);
+      --shadow-md: 0 10px 28px rgba(13, 36, 71, 0.12);
+      --shadow-lg: 0 20px 48px rgba(7, 22, 46, 0.22);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: var(--navy-dark); color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .topbar-inner {
+      max-width: 1400px; margin: 0 auto; padding: 8px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 9px; }
+    .brand-logo-box {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--orange);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; color: #fff;
+    }
+    .brand-mini-title { font-weight: 800; font-size: 14px; letter-spacing: 0.3px; line-height: 1.1; }
+    .brand-mini-title span { color: var(--orange); }
+    .brand-mini-sub { font-size: 10px; color: #94A3B8; display: flex; align-items: center; gap: 5px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; display: inline-block; }
+
+    .role-pills {
+      display: flex; background: rgba(255,255,255,0.08); padding: 4px; border-radius: 12px; gap: 4px; overflow-x: auto;
+    }
+    .role-pill {
+      padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; color: #CBD5E1; white-space: nowrap;
+    }
+    .role-pill.active { background: var(--orange); color: #fff; }
+
+    /* STAGE & PHONE SHELL */
+    .stage { min-height: calc(100vh - 58px); display: flex; justify-content: center; padding: 16px 10px 28px; }
+    .stage.admin-stage { padding: 0; display: block; }
+    .phone-frame {
+      width: 100%; max-width: 440px; min-height: calc(100vh - 96px);
+      background: var(--bg); border-radius: 28px; border: 6px solid #1E293B;
+      box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
+    }
+    @media (max-width: 767px) {
+      .stage { padding: 0; }
+      .phone-frame { max-width: 100%; border: none; border-radius: 0; min-height: calc(100vh - 58px); box-shadow: none; }
+    }
+    .app-scroll { flex: 1; overflow-y: auto; padding-bottom: 84px; }
+
+    /* APP HEADER */
+    .app-header {
+      background: var(--navy); color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .loc-title { font-size: 13px; font-weight: 700; }
+    .loc-sub { font-size: 10px; color: #CBD5E1; }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: sticky; bottom: 0; z-index: 45; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 4px; box-shadow: 0 -4px 16px rgba(13,36,71,0.07);
+    }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 2px; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .bnav-btn.active { color: var(--orange); }
+
+    /* COMMON UI */
+    .card {
+      background: var(--card); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(226,232,240,0.85); padding: 14px; margin-bottom: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 9px; }
+    .btn-full { width: 100%; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-new { background: var(--amber-soft); color: #B45309; }
+    .badge-assigned { background: var(--blue-soft); color: #1D4ED8; }
+    .badge-working { background: var(--orange-soft); color: var(--orange-dark); }
+    .badge-done { background: var(--green-soft); color: #15803D; }
+    .badge-deal {
+      background: var(--orange-soft); color: var(--orange-dark); border: 1px solid var(--orange-border);
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .input, .select, .textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text); outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--orange); }
+
+    /* CUSTOMER HOME */
+    .hero {
+      margin: 12px 14px 0; border-radius: 20px; padding: 18px 16px; color: #fff;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 58%, var(--orange) 140%);
+      box-shadow: var(--shadow-md);
+    }
+    .hero h2 { margin: 6px 0 4px; font-size: 18px; }
+    .hero p { margin: 0 0 12px; font-size: 12px; opacity: 0.9; }
+
+    .services-card {
+      margin: 14px; background: #fff; border-radius: 22px; padding: 14px 12px;
+      box-shadow: var(--shadow-md); border: 1px solid #EDF2F7;
+    }
+    .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; margin-top: 10px; }
+    .svc-tile {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 8px 3px; border-radius: 14px;
+    }
+    .svc-tile:hover { background: var(--bg); }
+    .svc-icon {
+      width: 48px; height: 48px; border-radius: 15px; background: #EFF6FF;
+      border: 1px solid #DBEAFE; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 5px;
+    }
+    .svc-name { font-size: 11px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+
+    /* ADMIN */
+    .admin-main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi-card { background: #fff; border-radius: 16px; padding: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .kpi-num { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy-dark); color: #fff; padding: 10px 18px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; z-index: 2000; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ROLE SWITCHER -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <div class="brand-logo-box">H</div>
+        <div>
+          <div class="brand-mini-title">HARI <span>MISTRI</span></div>
+          <div class="brand-mini-sub"><span class="live-dot"></span> Ranchi Home Service App</div>
+        </div>
+      </div>
+      <div class="role-pills">
+        <button class="role-pill active" id="pill-customer" onclick="switchRole('customer')">Customer App</button>
+        <button class="role-pill" id="pill-tech" onclick="switchRole('tech')">Technician App</button>
+        <button class="role-pill" id="pill-admin" onclick="switchRole('admin')">Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STAGE -->
+  <div class="stage" id="stage"></div>
+
+  <div id="toast"></div>
+
+  <script>
+    const SERVICES = [
+      { id: 'ac', name: 'AC Repair', icon: '❄️' },
+      { id: 'fridge', name: 'Fridge', icon: '🧊' },
+      { id: 'cooler', name: 'Cooler', icon: '💨' },
+      { id: 'washing', name: 'Washing Machine', icon: '🧺' },
+      { id: 'ro', name: 'RO / Purifier', icon: '💧' },
+      { id: 'electrician', name: 'Electrician', icon: '⚡' },
+      { id: 'plumber', name: 'Plumber', icon: '🔧' },
+      { id: 'cctv', name: 'CCTV / DTH', icon: '📹' }
+    ];
+
+    const TECHS = [
+      { id: 'T1', name: 'Rajesh Kumar', skill: 'AC, Fridge, Cooler', phone: '9852885458' },
+      { id: 'T2', name: 'Amit Mahto', skill: 'Electrician, Plumber', phone: '9852885458' },
+      { id: 'T3', name: 'Suresh Oraon', skill: 'RO, Washing Machine, CCTV', phone: '9852885458' }
+    ];
+
+    const AREAS = ['Bariatu', 'Kanke', 'Tatisilwai', 'Ormanjhi', 'Sikidiri Road', 'Lalpur', 'Hinoo', 'Other Ranchi Area'];
+
+    let state = {
+      role: 'customer',
+      custTab: 'home',
+      selectedService: 'AC Repair',
+      bookings: JSON.parse(localStorage.getItem('hm_bookings') || 'null') || [
+        {
+          id: 'HM-1001',
+          service: 'Cooler',
+          name: 'Vikash Verma',
+          phone: '9876543210',
+          area: 'Bariatu',
+          address: 'Bariatu Road, Ranchi',
+          problem: 'Cooler pump kaam nahi kar raha',
+          status: 'New',
+          tech: '',
+          createdAt: '24 Dec, 7:15 PM'
+        }
+      ]
+    };
+
+    function saveBookings() {
+      localStorage.setItem('hm_bookings', JSON.stringify(state.bookings));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function switchRole(role) {
+      state.role = role;
+      document.querySelectorAll('.role-pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('pill-' + role).classList.add('active');
+      render();
+    }
+
+    function openBookingForm(svcName) {
+      state.selectedService = svcName;
+      state.custTab = 'book';
+      render();
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('b-name').value.trim();
+      const phone = document.getElementById('b-phone').value.trim();
+      const service = document.getElementById('b-service').value;
+      const area = document.getElementById('b-area').value;
+      const address = document.getElementById('b-address').value.trim();
+      const problem = document.getElementById('b-problem').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('कृपया नाम, मोबाइल और पता भरें');
+        return;
+      }
+
+      const newBooking = {
+        id: 'HM-' + (1000 + state.bookings.length + 1),
+        service, name, phone, area, address,
+        problem: problem || 'Inspection required',
+        status: 'New',
+        tech: '',
+        createdAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.bookings.unshift(newBooking);
+      saveBookings();
+      showToast('बुकिंग हो गई! ID: ' + newBooking.id);
+      state.custTab = 'my';
+      render();
+    }
+
+    function assignTech(bookingId) {
+      const sel = document.getElementById('assign-' + bookingId);
+      if (!sel || !sel.value) {
+        showToast('पहले टेक्नीशियन चुनें');
+        return;
+      }
+      const b = state.bookings.find(x => x.id === bookingId);
+      if (b) {
+        b.tech = sel.value;
+        b.status = 'Assigned';
+        saveBookings();
+        showToast(b.id + ' -> ' + sel.value + ' को असाइन किया गया');
+        render();
+      }
+    }
+
+    function updateStatus(bookingId, newStatus) {
+      const b = state.bookings.find(x => x.id === bookingId);
+      if (b) {
+        b.status = newStatus;
+        saveBookings();
+        showToast(b.id + ' का स्टेटस: ' + newStatus);
+        render();
+      }
+    }
+
+    function statusBadge(s) {
+      if (s === 'New') return '<span class="badge badge-new">New</span>';
+      if (s === 'Assigned') return '<span class="badge badge-assigned">Assigned</span>';
+      if (s === 'Working') return '<span class="badge badge-working">Working</span>';
+      return '<span class="badge badge-done">Done</span>';
+    }
+
+    function renderCustomer() {
+      let body = '';
+      if (state.custTab === 'home') {
+        body = `
+          <div class="hero">
+            <span class="badge-deal">कोई फिक्स्ड रेट कार्ड नहीं • बात करके डील करें</span>
+            <h2>रांची में घर बैठे भरोसेमंद रिपेयर सर्विस</h2>
+            <p>AC, फ्रिज, कूलर, वॉशिंग मशीन, RO, प्लंबर और CCTV — कॉल या ऑनलाइन बुक करें।</p>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" onclick="openBookingForm('AC Repair')">अभी बुक करें</button>
+              <a class="btn btn-outline" style="background:#fff;" href="tel:+919852885458">📞 Call Now</a>
+            </div>
+          </div>
+
+          <div class="services-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:var(--navy); font-size:14px;">हमारी सेवाएँ (Our Services)</strong>
+              <span style="font-size:11px; color:var(--muted);">टैप करके बुक करें</span>
+            </div>
+            <div class="svc-grid">
+              ${SERVICES.map(s => `
+                <button class="svc-tile" onclick="openBookingForm('${s.name}')">
+                  <div class="svc-icon">${s.icon}</div>
+                  <div class="svc-name">${s.name}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="margin:0 14px 16px;">
+            <div class="card" style="background:var(--navy); color:#fff;">
+              <strong style="font-size:13px;">संपर्क करें (Hari Mistri — Ranchi)</strong>
+              <p style="font-size:11px; color:#CBD5E1; margin:4px 0 10px;">Sikidiri Road, Ranchi • Bariatu, Kanke, Tatisilwai, Ormanjhi</p>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <a class="btn btn-primary btn-sm" href="tel:+919852885458">📞 9852885458</a>
+                <a class="btn btn-green btn-sm" target="_blank" href="https://wa.me/919852885458?text=Namaste%20Hari%20Mistri,%20mujhe%20service%20chahiye">💬 WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.custTab === 'book') {
+        body = `
+          <div style="padding:14px;">
+            <div class="card">
+              <h3 style="margin:0 0 6px; color:var(--navy);">नई सर्विस बुकिंग</h3>
+              <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">बुकिंग के बाद हम आपसे बात करके प्राइस डील करेंगे और टेक्नीशियन असाइन करेंगे।</p>
+              <form onsubmit="submitBooking(event)">
+                <div class="field">
+                  <label>सेवा चुनें (Service)</label>
+                  <select class="select" id="b-service">
+                    ${SERVICES.map(s => `<option ${s.name === state.selectedService ? 'selected' : ''}>${s.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>आपका नाम (Name) *</label>
+                  <input class="input" id="b-name" placeholder="उदाहरण: राहुल कुमार" required />
+                </div>
+                <div class="field">
+                  <label>मोबाइल नंबर (Mobile) *</label>
+                  <input class="input" id="b-phone" type="tel" maxlength="10" placeholder="10 अंकों का नंबर" required />
+                </div>
+                <div class="field">
+                  <label>एरिया (Area)</label>
+                  <select class="select" id="b-area">
+                    ${AREAS.map(a => `<option>${a}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>पूरा पता (Full Address) *</label>
+                  <input class="input" id="b-address" placeholder="मकान नं., रोड, लैंडमार्क" required />
+                </div>
+                <div class="field">
+                  <label>क्या दिक्कत है? (Problem)</label>
+                  <textarea class="textarea" id="b-problem" placeholder="जैसे: AC ठंडा नहीं कर रहा"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">बुकिंग कन्फर्म करें</button>
+              </form>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div style="padding:14px;">
+            <h3 style="margin:0 0 10px; color:var(--navy);">मेरी बुकिंग्स (${state.bookings.length})</h3>
+            ${state.bookings.map(b => `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="color:var(--navy);">${b.service} (${b.id})</strong>
+                  ${statusBadge(b.status)}
+                </div>
+                <div style="font-size:12px; color:#334155;">👤 ${b.name} • 📞 ${b.phone}</div>
+                <div style="font-size:12px; color:var(--muted);">📍 ${b.area} — ${b.address}</div>
+                <div style="font-size:12px; margin-top:4px;">🔧 ${b.problem}</div>
+                <div style="font-size:11px; color:var(--navy); margin-top:6px; font-weight:700;">
+                  ${b.tech ? 'असाइन किया गया मिस्त्री: ' + b.tech : 'टेक्नीशियन अभी असाइन होना बाकी है'}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="phone-frame">
+          <div class="app-header">
+            <div>
+              <div class="loc-title">📍 Ranchi, Jharkhand</div>
+              <div class="loc-sub">HARI MISTRI • harimistri.in</div>
+            </div>
+            <a class="btn btn-primary btn-sm" href="tel:+919852885458">Call</a>
+          </div>
+          <div class="app-scroll">${body}</div>
+          <div class="bottom-nav">
+            <button class="bnav-btn ${state.custTab === 'home' ? 'active' : ''}" onclick="state.custTab='home'; render();">🏠<span>होम</span></button>
+            <button class="bnav-btn ${state.custTab === 'book' ? 'active' : ''}" onclick="state.custTab='book'; render();">➕<span>बुक करें</span></button>
+            <button class="bnav-btn ${state.custTab === 'my' ? 'active' : ''}" onclick="state.custTab='my'; render();">📋<span>बुकिंग्स</span></button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTech() {
+      const assigned = state.bookings.filter(b => b.tech !== '');
+      return `
+        <div class="phone-frame">
+          <div class="app-header">
+            <div>
+              <div class="loc-title">🛠️ Technician App</div>
+              <div class="loc-sub">असाइन किए गए काम (${assigned.length})</div>
+            </div>
+          </div>
+          <div class="app-scroll" style="padding:14px;">
+            ${assigned.length === 0 ? `<div class="card"><p style="margin:0; color:var(--muted);">अभी कोई काम असाइन नहीं है। Admin Panel से टेक्नीशियन असाइन करें।</p></div>` : ''}
+            ${assigned.map(b => `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong>${b.service} • ${b.id}</strong>
+                  ${statusBadge(b.status)}
+                </div>
+                <div style="font-size:12px;">👷 मिस्त्री: <strong>${b.tech}</strong></div>
+                <div style="font-size:12px;">👤 कस्टमर: ${b.name} (<a href="tel:${b.phone}" style="color:var(--orange); font-weight:700;">${b.phone}</a>)</div>
+                <div style="font-size:12px; color:var(--muted);">📍 ${b.area} — ${b.address}</div>
+                <div style="font-size:12px; margin:6px 0;">🔧 समस्या: ${b.problem}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                  <button class="btn btn-navy btn-sm" onclick="updateStatus('${b.id}','Working')">काम शुरू (Working)</button>
+                  <button class="btn btn-green btn-sm" onclick="updateStatus('${b.id}','Done')">काम पूरा (Done)</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdmin() {
+      const total = state.bookings.length;
+      const newCount = state.bookings.filter(b => b.status === 'New').length;
+      const assignedCount = state.bookings.filter(b => b.status === 'Assigned' || b.status === 'Working').length;
+      const doneCount = state.bookings.filter(b => b.status === 'Done').length;
+
+      return `
+        <div class="admin-main">
+          <h2 style="margin:0 0 12px; color:var(--navy);">Admin Panel — Hari Mistri</h2>
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-lbl">कुल बुकिंग्स</div><div class="kpi-num">${total}</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">नई बुकिंग (New)</div><div class="kpi-num" style="color:var(--amber);">${newCount}</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">चल रहे काम</div><div class="kpi-num" style="color:var(--orange);">${assignedCount}</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">पूरे हुए (Done)</div><div class="kpi-num" style="color:var(--green);">${doneCount}</div></div>
+          </div>
+
+          <h3 style="margin:0 0 10px; color:var(--navy);">सभी बुकिंग्स और टेक्नीशियन असाइन करें</h3>
+          ${state.bookings.map(b => `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                <strong style="font-size:15px; color:var(--navy);">${b.service} — ${b.id}</strong>
+                ${statusBadge(b.status)}
+              </div>
+              <div style="font-size:13px;">👤 <strong>${b.name}</strong> • 📞 <a href="tel:${b.phone}" style="color:var(--orange); font-weight:700;">${b.phone}</a> • 📍 ${b.area} (${b.address})</div>
+              <div style="font-size:12px; color:#475569; margin:4px 0 10px;">🔧 समस्या: ${b.problem}</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <select class="select" id="assign-${b.id}" style="max-width:220px; padding:7px 10px;">
+                  <option value="">-- टेक्नीशियन चुनें --</option>
+                  ${TECHS.map(t => `<option value="${t.name}" ${b.tech === t.name ? 'selected' : ''}>${t.name} (${t.skill})</option>`).join('')}
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="assignTech('${b.id}')">Assign करें</button>
+                <button class="btn btn-green btn-sm" onclick="updateStatus('${b.id}','Done')">Mark Done</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function render() {
+      const stage = document.getElementById('stage');
+      if (state.role === 'admin') {
+        stage.className = 'stage admin-stage';
+        stage.innerHTML = renderAdmin();
+      } else if (state.role === 'tech') {
+        stage.className = 'stage';
+        stage.innerHTML = renderTech();
+      } else {
+        stage.className = 'stage';
+        stage.innerHTML = renderCustomer();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
