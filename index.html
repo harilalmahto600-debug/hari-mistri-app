@@ -244,7 +244,33 @@
       </a>
     </div>
   </main>
+<!-- Payment Receipt Modal -->
+<div id="receipt-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl text-slate-900">
+    <div class="flex justify-between items-center border-b pb-3">
+      <div>
+        <h3 class="font-extrabold text-lg text-[#0D2447]">HARI <span class="text-[#F97316]">MISTRI</span></h3>
+        <p class="text-xs text-slate-500">Payment Receipt • Ranchi</p>
+      </div>
+      <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">PAID</span>
+    </div>
 
+    <div id="receipt-content" class="py-4 text-sm space-y-2"></div>
+
+    <div class="flex gap-2 pt-3 border-t">
+      <button onclick="window.print()" class="flex-1 bg-[#0D2447] text-white py-2 rounded-lg text-sm font-bold">
+        Print / Save PDF
+      </button>
+      <button onclick="shareReceiptWhatsApp()" class="flex-1 bg-[#16A34A] text-white py-2 rounded-lg text-sm font-bold">
+        WhatsApp
+      </button>
+    </div>
+    <button onclick="closeReceipt()" class="w-full mt-2 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800">
+      बंद करें
+    </button>
+  </div>
+</div>
+  
   <!-- ================= 2. TECHNICIAN PANEL ================= -->
   <main id="view-tech" class="hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5">
     <div class="bg-[#0D2447] text-white rounded-3xl p-4 sm:p-5 shadow-lg flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -1088,6 +1114,106 @@
     }
 
     syncAll();
-  </script>
+ let activeReceiptBooking = null;
+
+function findBookingsInStorage() {
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(parsed) && parsed.length > 0 && (parsed[0].service || parsed[0].id)) {
+        return { key, list: parsed };
+      }
+      if (parsed && Array.isArray(parsed.bookings)) {
+        return { key, list: parsed.bookings };
+      }
+    } catch (e) {}
+  }
+  return { key: null, list: [] };
+}
+
+function attachReceiptButtonsToCustomerCards() {
+  const listEl = document.getElementById('custBookingsList');
+  if (!listEl) return;
+
+  const { list } = findBookingsInStorage();
+  const cards = Array.from(listEl.children);
+
+  cards.forEach((card, idx) => {
+    if (card.querySelector('.hm-receipt-btn')) return;
+    const text = card.textContent || '';
+    const booking = list[idx] || list.find(b => b.id && text.includes(b.id));
+    const isCompleted = /completed/i.test(text) || (booking && /completed/i.test(booking.status || ''));
+
+    if (!isCompleted) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hm-receipt-btn mt-3 w-full bg-[#0D2447] hover:bg-[#163A6B] text-white text-xs font-bold py-2 px-3 rounded-lg';
+    btn.textContent = 'View Payment Receipt';
+    btn.onclick = () => openReceiptModal(booking || {
+      id: (text.match(/HM-\d+/) || ['HM-PAID'])[0],
+      service: 'Home Appliance Service',
+      status: 'Completed',
+      area: 'Ranchi'
+    });
+    card.appendChild(btn);
+  });
+}
+
+function openReceiptModal(booking) {
+  activeReceiptBooking = booking;
+  const content = document.getElementById('receipt-content');
+  if (!content) return;
+
+  const amountText = booking.amount ? `₹${booking.amount}` : 'Paid (Deal Confirmed)';
+  content.innerHTML = `
+    <div class="flex justify-between"><span>Receipt / ID:</span><strong>${booking.id || 'HM-PAID'}</strong></div>
+    <div class="flex justify-between"><span>तारीख:</span><strong>${booking.date || new Date().toLocaleDateString('en-IN')}</strong></div>
+    <div class="flex justify-between"><span>कस्टमर:</span><strong>${booking.name || booking.customer || 'Customer'}</strong></div>
+    <div class="flex justify-between"><span>सर्विस:</span><strong>${booking.service || 'Repair Service'}</strong></div>
+    <div class="flex justify-between"><span>इलाका:</span><strong>${booking.area || 'Ranchi'}</strong></div>
+    <div class="flex justify-between"><span>टेक्नीशियन:</span><strong>${booking.technician || booking.mechanic || 'Hari Mistri Team'}</strong></div>
+    <div class="flex justify-between"><span>पेमेंट मोड:</span><strong>${booking.paymentMode || 'Cash / UPI'}</strong></div>
+    <div class="flex justify-between pt-2 border-t text-base">
+      <span class="font-bold">कुल भुगतान:</span>
+      <strong class="text-green-700">${amountText}</strong>
+    </div>
+    <p class="text-[11px] text-slate-500 pt-2">धन्यवाद! सहायता के लिए +91 9852885458 पर संपर्क करें।</p>
+  `;
+
+  const modal = document.getElementById('receipt-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeReceipt() {
+  const modal = document.getElementById('receipt-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function shareReceiptWhatsApp() {
+  const b = activeReceiptBooking || {};
+  const msg = [
+    'HARI MISTRI - Payment Receipt',
+    `ID: ${b.id || 'HM-PAID'}`,
+    `Service: ${b.service || 'Repair Service'}`,
+    `Amount: ${b.amount ? '₹' + b.amount : 'Paid'}`,
+    `Status: Completed & Paid`,
+    'Support: +91 9852885458'
+  ].join('\n');
+  window.open(`https://wa.me/919852885458?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  attachReceiptButtonsToCustomerCards();
+  const listEl = document.getElementById('custBookingsList');
+  if (listEl) {
+    new MutationObserver(attachReceiptButtonsToCustomerCards).observe(listEl, { childList: true, subtree: true });
+  }
+});
+ </script>
 </body>
 </html>
