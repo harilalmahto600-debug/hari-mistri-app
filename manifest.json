@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "HARI MISTRI",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Hari Mistri",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Ranchi home appliance repair and services",
+  "lang": "hi"
+}
